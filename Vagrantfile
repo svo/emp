@@ -14,6 +14,7 @@ unless Vagrant.has_plugin?("vagrant-vbguest")
 end
 
 Vagrant.configure(VAGRANTFILE_API_VERSION) do |config|
+  config.ssh.extra_args = ["-t", "cd /vagrant; bash --login"]
   config.vm.define "dev", primary: true do |dev|
     dev.vm.box = "ubuntu/trusty64"
 
